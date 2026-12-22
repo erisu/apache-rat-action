@@ -19,11 +19,15 @@ name: Node CI
 
 on:
   push:
-    branches-ignore:
-      - 'dependabot/**'
-  pull_request:
     branches:
-      - '*'
+      - 'main'
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
 
 jobs:
   # "test.yml" may already cover this, but will run it again
@@ -40,20 +44,26 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 1
+
       - name: Verify License Headers
-        uses: ./
+        uses: $/
 
   codeql:
     name: CodeQL
 
     permissions:
       contents: read
-      security-events: write
+      security-events: write # Required for uploading github/codeql-action/analyze results
 
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
       - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: actions

@@ -15,8 +15,7 @@
 # specific language governing permissions and limitations
 # under the License.
 
-# eclipse-temurin:25.0.5.1_2-jdk-resolute
-FROM eclipse-temurin@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+FROM eclipse-temurin:25.0.5.1_2-jdk-resolute@sha256:0b7981c0306dc94e3ecb33daa687a2c0f6f9b8f47b099c0b5f808e2cd84ebbd2
 
 # Install dependecies
 RUN apt-get update \

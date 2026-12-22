@@ -40,7 +40,7 @@ jobs:
           fetch-depth: 1
 
       - name: Use Case 1 - All Has License
-        uses: ./
+        uses: $/
 
       - name: Create missing header license files
         run: |
@@ -49,7 +49,7 @@ jobs:
       - name: Use Case 2 - File Missing License
         id: rat-failed-case
         continue-on-error: true
-        uses: ./
+        uses: $/
 
       - name: Verify Expected Fail Case
         run: |
@@ -82,4 +82,4 @@ jobs:
           echo "random string" > file-missing-license.txt
 
       - name: Testing Apache Creadur RAT Action (self-test)
-        uses: ./
+        uses: $/

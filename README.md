@@ -58,6 +58,9 @@ jobs:
 
 This workflow checks out the repository contents and runs the Apache Creadur RAT tool.
 
+> [!IMPORTANT]
+> This is a Docker container action and requires to run on a linux runner. This action can not be used with macOS or Windows runners.
+
 ### Configuring the RAT Exclude File
 
 The RAT exclude configuration file is optional.

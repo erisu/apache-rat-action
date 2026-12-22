@@ -25,6 +25,8 @@ on:
     branches:
       - '*'
 
+permissions: {}
+
 jobs:
   test-without-ratignore:
     name: Test without .ratignore

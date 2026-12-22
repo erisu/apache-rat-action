@@ -25,6 +25,8 @@ on:
     branches:
       - '*'
 
+permissions: {}
+
 jobs:
   # "test.yml" may already cover this, but will run it again
   # to ensure this repo follows the license header policy.
@@ -50,7 +52,7 @@ jobs:
 
     permissions:
       contents: read
-      security-events: write
+      security-events: write # Required for uploading github/codeql-action/analyze results
 
     runs-on: ubuntu-latest
 

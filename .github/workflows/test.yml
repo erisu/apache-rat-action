@@ -56,8 +56,10 @@ jobs:
         uses: $/
 
       - name: Verify Expected Fail Case
+        env:
+          RAT_OUTCOME: ${{ steps.rat-failed-case.outcome }}
         run: |
-          if [ "${{ steps.rat-failed-case.outcome }}" != "failure" ]; then
+          if [ "$RAT_OUTCOME" != "failure" ]; then
             echo "Expected Failure but Passed"
             exit 1
           else

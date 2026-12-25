@@ -60,7 +60,7 @@ info() {
 # Workspace must be set, not empty, and exists.
 : "${GITHUB_WORKSPACE:?ERROR: GITHUB_WORKSPACE is not set or empty}"
 if [[ ! -d "$GITHUB_WORKSPACE" ]]; then
-  error "The GITHUB_WORKSPACE directory does not exist: $GITHUB_WORKSPACE" >&2
+  error "The GITHUB_WORKSPACE directory does not exist: $GITHUB_WORKSPACE"
   exit 1
 fi
 
@@ -78,8 +78,8 @@ else
 fi
 
 info "Checking for rat exclude file..."
-for ratExcludeCanidate in "${RAT_EXCLUDE_FILENAME_CANDIDATES[@]}"; do
-  possibleExcludePath="$GITHUB_WORKSPACE/$ratExcludeCanidate"
+for ratExcludeCandidate in "${RAT_EXCLUDE_FILENAME_CANDIDATES[@]}"; do
+  possibleExcludePath="$GITHUB_WORKSPACE/$ratExcludeCandidate"
 
   [[ -f "$possibleExcludePath" ]] || {
     warn "RAT exclude file not found at: $possibleExcludePath"
@@ -110,7 +110,7 @@ download() {
   local rat_checksum_url="${base_url}/${ARCHIVE_CHECKSUM_FILE}"
 
   info "Attempting to download: ${rat_archive_url}"
-  curl -L --fail --silent --no-progress-meter ${rat_archive_url} -o "${ARCHIVE_FILE_NAME}" || return 1
+  curl -L --fail --silent --no-progress-meter "${rat_archive_url}" -o "${ARCHIVE_FILE_NAME}" || return 1
 
   info "Attempting to download: ${rat_checksum_url}"
   curl -L --fail --silent --no-progress-meter "${rat_checksum_url}" -o "${ARCHIVE_CHECKSUM_FILE}" || return 1
@@ -118,7 +118,7 @@ download() {
 
 # Following block must runs in the RAT action's app directory
 (
-  cd $ACTION_DIR
+  cd "$ACTION_DIR"
 
   # MARK: Fetch Binaries
   info "Downloading Apache RAT ${INPUT_RAT_VERSION}..."

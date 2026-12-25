@@ -17,7 +17,7 @@
 
 FROM eclipse-temurin:25.0.5.1_2-jdk-resolute@sha256:0b7981c0306dc94e3ecb33daa687a2c0f6f9b8f47b099c0b5f808e2cd84ebbd2
 
-# Install dependecies
+# Install dependencies
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
     curl \

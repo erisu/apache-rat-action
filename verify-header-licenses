@@ -78,8 +78,8 @@ else
 fi
 
 info "Checking for rat exclude file..."
-for ratExcludeCanidate in "${RAT_EXCLUDE_FILENAME_CANDIDATES[@]}"; do
-  possibleExcludePath="$GITHUB_WORKSPACE/$ratExcludeCanidate"
+for ratExcludeCandidate in "${RAT_EXCLUDE_FILENAME_CANDIDATES[@]}"; do
+  possibleExcludePath="$GITHUB_WORKSPACE/$ratExcludeCandidate"
 
   [[ -f "$possibleExcludePath" ]] || {
     warn "RAT exclude file not found at: $possibleExcludePath"

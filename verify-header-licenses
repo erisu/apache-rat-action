@@ -60,7 +60,7 @@ info() {
 # Workspace must be set, not empty, and exists.
 : "${GITHUB_WORKSPACE:?ERROR: GITHUB_WORKSPACE is not set or empty}"
 if [[ ! -d "$GITHUB_WORKSPACE" ]]; then
-  error "The GITHUB_WORKSPACE directory does not exist: $GITHUB_WORKSPACE" >&2
+  error "The GITHUB_WORKSPACE directory does not exist: $GITHUB_WORKSPACE"
   exit 1
 fi
 
